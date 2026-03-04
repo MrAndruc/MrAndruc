@@ -7,6 +7,8 @@ use std::env;
 use dotenv::dotenv;
 use lettre::{Message, SmtpTransport, Transport};
 use lettre::transport::smtp::authentication::Credentials;
+use rocket::fs::{FileServer, NamedFile};
+use std::path::Path;
 
 // Estructura para la base de datos
 struct DbPool(Pool);
@@ -35,9 +37,9 @@ struct ContactRequest<'r> {
   );
 */
 
-#[get("/")]
-fn index() -> &'static str {
-    "Hello, world!"
+#[catch(404)]
+async fn not_found() -> Option<NamedFile> {
+    NamedFile::open(Path::new("frontend/dist/index.html")).await.ok()
 }
 
 #[post("/api/contact", data = "<contact_request>")]
@@ -96,6 +98,8 @@ fn rocket() -> _ {
     let pool = Pool::new(opts);
 
     rocket::build()
-        .manage(DbPool(pool)) // Añade el pool de conexiones al estado de Rocket
-        .mount("/", routes![index, contact])
+        .manage(DbPool(pool))
+        .mount("/", routes![contact])
+        .mount("/", FileServer::from("frontend/dist"))
+        .register("/", catchers![not_found])
 }
