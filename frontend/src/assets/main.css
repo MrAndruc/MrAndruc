@@ -1,0 +1,38 @@
+/* Estilos base de la aplicación */
+:root {
+  --color-background: #1a1a1a; /* Gris oscuro */
+  --color-text: #e0e0e0; /* Gris claro para el texto */
+  --color-primary: #ff4136; /* Rojo */
+  --color-accent: #ffd700; /* Dorado */
+  --color-heading: #ffffff;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-heading);
+  font-weight: 600;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
